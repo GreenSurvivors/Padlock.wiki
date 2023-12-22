@@ -3,7 +3,9 @@
 **TL;DR: You can safely switch from Lockette and LockettePro to Padlock.**
 Signs are compatible. But usage, commands and permissions are only similar.
 
-Code wise all the code handling import from Lockette(Pro)
+Code wise all the code handling import from Lockette(Pro) is depricated and may get removed in the future.
+However, it will not happen any time soon and even may stay very well forever in.
+If this ever changes, it will get preliminary announced.
 
 Convert from Lockette or LockettePro to Padlock checklist
 
