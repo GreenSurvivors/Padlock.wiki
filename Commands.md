@@ -164,14 +164,16 @@ Note: a player can be an owner **and** a member at **the same time**!
 
 **Select a sign first!**  
 Set how players that are neither owners nor members interact with the locked block:
-| access type | explanation |
-|--|--|
-| private | the standard access type: nobody except members and owners are allowed to use / interact with the locked
-block |
-| public | **everyone** has member access |
-| donation | everyone can put items in, but only members and owners can take them out|
-| display | everyone can open and look at the items, but neither put more items in nor take any out |
-| supply | everyone can take items out, but only members and owners put any items in |  
+
+| access type | explanation                                                                                              |
+|-------------|----------------------------------------------------------------------------------------------------------|
+| private     | the standard access type: nobody except members and owners are allowed to use / interact with the locked |
+| block       |                                                                                                          |
+| public      | **everyone** has member access                                                                           |
+| donation    | everyone can put items in, but only members and owners can take them out                                 |
+| display     | everyone can open and look at the items, but neither put more items in nor take any out                  |
+| supply      | everyone can take items out, but only members and owners put any items in                                |  
+
 names of the access types may vary depending on the language file.
 
 ### Usage
@@ -221,15 +223,30 @@ Works together with [timers](#settimer).
 **Select a sign first!**  
 Sets a duration after witch openable blocks (doors, trapdoors, fence gates) should toggle after getting used.
 Works together with [connected](#setconnected) blocks to toggle adjacent blocks of the same type.
+A duration may be given via ISO-8601 or just adding a time unit behind a number.
+A timer duration <= 0 will remove any set timer.
+
+Example:
+
+| input                         | understood as       |
+|-------------------------------|---------------------|
+| `/padlock timer PT2H15M`      | 2 hours, 15 minutes |
+| `padlock timer -PT6H3M`       | removes the timer   |
+| `/padlock settimer -PT-6H+3M` | 57 minutes          |
+| `/lockit settimer 2t`         | 2 ticks             |
+| `/lock timer 13h-12H 8m`      | 1 hour 8 minutes    |
+| `/padlock settimer 0`         | removes the timer   |
+| `/lock timer -24H 3D-24H`     | 1 day               |
+| `lock timer -5`               | removes the timer   |
 
 ### Usage
 
-`/padlock setconnected <bool aka true / false>`
+`/padlock settimer <time duration>...`
 
 ### Aliases
 
-- `setconnected`
-- `setc`
+- `settimer`
+- `timer`
 
 ### Permission
 
