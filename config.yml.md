@@ -1,59 +1,93 @@
 This page describes config.yml in a very detailed way. If your config.yml is missing entries, you may add them manually.   For quick configuration, please refer to page [Quick Start](https://github.com/connection-lost/LockettePro/wiki/Quick-Start).
 
+    import-fromLockettePro: false
 
-    language-file-name: 'lang.yml'
-The language file that LockettePro will read from.
+Imports config settings from LockettePro. Will turn itself off after imported the old config once. Will not import
+language files.
+Does not affect importing Lockette(Pro) lock signs.
+Is deprecated and will get removed in future Versions.
 
-    enable-quick-protect: <true/false/sneak>
-This will change quick protect settings. A quick protect action is whenever a user right click a lockable block with a sign in his hand. Set to true to enable quick protect (while sneak + place sign will not protect the chest), set to sneak requires players to sneak in order to quick protect, set to false to disable.
+    language-file-name: 'en'
 
-    block-interfere-placement: <true/false>
-This will block players from placing blocks that may potentially interfere with a locked block. For instance, it will block other players from placing hoppers next to a locked chest.
+The language file that Padlock will read from.
 
-    block-item-transfer-in: <true/false>
-    block-item-transfer-out: <true/false>
+    dependency.worldguard.enabled: <true/false>
+
+If set to true and worldguard is installed, this will check if the player is allowed to build when quick protecting /
+breaking locks.
+
+    dependency.coreprotect.enabled: <true/false>
+
+If set to true and coreprotect is installed, quick protect gets logged in coreprotect as block place.
+
+    lock.quick-protect: <NOT_SNEAKING_REQUIRED, SNEAK_NONRELEVANT, SNEAK_REQUIRED, OFF>
+
+This will change quick protect settings. A quick protect action is whenever a user right-clicks a lockable block with a
+sign in his hand.
+
+| Option                | Description                                                                                                                    |
+|-----------------------|--------------------------------------------------------------------------------------------------------------------------------|
+| NOT_SNEAKING_REQUIRED | Quick protect if the player is **not** sneaking                                                                                |
+| SNEAK_NONRELEVANT     | Quick protect if the player, whenever or not they are sneaking or not (this makes it hard to place signs on protected blocks!) |
+| SNEAK_REQUIRED        | Quick protect if the player is sneaking                                                                                        |
+| OFF                   | Players can't quick protect and always have to manual lock                                                                     |
+
+    lock.blocked.interfere: <true/false>
+
+This will block players from placing blocks that may potentially interfere with a locked block.
+For instance, it will block other players from placing hoppers next to a locked chest.
+
+    lock.blocked.item-transfer.in: <true/false>
+    lock.blocked.item-transfer.out: <true/false>
 This will block items from transferring in/out a locked container.
 
-    block-hopper-minecart: <true/false/remove>
-This controls what happen when someone try to steal from a chest using a hopper minecart. Set to true will block item transferring, set to false will disable the protection, set to remove will remove the hopper minecart.
+    lock.blocked.hopper-minecart: <true/false/remove>
 
-    cache-time-seconds: <integer>
-Experimental feature. This feature will cache a block's lock state while dealing with hopper item transfers (manually interfere with the lock will reset the cache). It will dramatically increase your server's performance only if you have a lot of active hoppers. Recommended interval is 5~10 (unit is seconds).
+This controls what happen when someone try to steal from a chest using a hopper minecart.
+Set to true will block item transferring, set to false will disable the protection,
+set to remove will remove the hopper minecart.
 
-    disable-explosion-protection: <true/false> 
-If true, this will disable explosion protection from TNT. Useful in factions raiding?
+    lock.exemptions:
+    - EXPLOSION
+    - GROWTH
+    - PISTON
+    - REDSTONE
+    - VILLAGER
+    - ENDERMAN
+    - ENDER_DRAGON
+    - WITHER
+    - ZOMBIE
+    - SILVERFISH
 
-    private-signs:
-    - '[Private]'
-    - '[private]'
-    additional-signs:
-    - '[More Users]'
-    - '[more users]'
-Those controls what sign format will become a lock sign or additional user sign. The first one in the list will become the default string that would be used in quick protect.
+Listed events will not trigger a lock protection. For instance, if you put explosion into the list, the plugin will no
+longer protect locked blocks against explosion. Similar goes to growth (tree growth), piston (piston
+pushing/retracting), redstone (open door via redstone).
+The list above contains all available exempts.
 
-    everyone-signs:
-    - '[Everyone]'
-    - '[everyone]'
-Controls what sign line could grant all user permission to use the block. REMOVE THIS WHOLE ENTRY IF YOU WANT TO DISABLE THIS FEATURE.
+    cache.seconds: <integer>
 
-    timer-signs:
-    - '[Timer:@]'
-    - '[timer:@]'
-If a door has a line stated above, where @ is an integer, the door will close automatically after @ seconds. REMOVE THIS WHOLE ENTRY IF YOU WANT TO DISABLE THIS FEATURE.
+Experimental feature. This feature will cache a block's lock state.
+It can dramatically increase your server's performance. Recommended interval is 5~10 (unit is seconds).
+
+    bedrock-prefix: "."
+
+If you have some kind of Waterfall enabled and allow bedrock players to join,
+this should match with the configurated prefix there.
 
     lockables:
     - CHEST
     - TRAPPED_CHEST
     - FURNACE
     - ...
-Controls which blocks are lockable. You should use internal block name or legacy block id.
 
-    protection-exempt:
-    - explosion
-    - growth
-    - piston
-    - redstone
-    - villager
-    - enderman
-Listed events will not trigger a lock protection. For instance, if you put explosion into the list, the plugin will no longer protect locked blocks against explosion. Similar goes to growth (tree growth), piston (piston pushing/retracting), redstone (open door via redstone).
-The list above are available exempts.
+Controls which blocks are lockable. You should use internal Material name or Tag key.
+Allows for `*` for adding **all** blocks.
+Allows for prepending any Material / Tag with a minus (`-`) for removing it from the List of protected blocks.
+
+```
+    lockables:
+    - *
+    - -CHEST
+```
+
+Will lock anything but chests.
