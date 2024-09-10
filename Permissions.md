@@ -34,7 +34,7 @@ Includes
 
 ## Cmd set access type
 
-`padlock.cmd.reload`  
+`padlock.cmd.setaccesstype`  
 Owners of a sign can with `/padlock setaccesstype <type>` set how players that are neither owners nor members interact
 with the locked block:
 
@@ -73,6 +73,11 @@ Users can get temporarily member access via `/padlock applypassword`
 `padlock.cmd.version`  
 `/padlock version` returns the version of this plugin.
 
+## Cmd update sign
+
+`padlock.cmd.updatedisplay`  
+Using `/padlock updatedisplay` forces the plugin to update the txt of the lock sign. This may come in handy whenever a user has changed their user name or the language file was changed.
+
 ## Cmd reload
 
 `padlock.cmd.reload`
@@ -80,8 +85,8 @@ Reloads the config and language files via `/padlock reload`.
 
 ## Cmd update sign
 
-`padlock.cmd.updatesign`  
-Using `/padlock updatesign` forces the plugin to update a lock sign from Lockette(Pro) signs.
+`padlock.cmd.updatelegacy`  
+Using `/padlock updatelegacy` forces the plugin to update a lock sign from Lockette(Pro) signs.
 
 ## Admin cmds
 
@@ -99,11 +104,6 @@ Allows a user to create lock signs.
 Allows a user to create locks they don't own.  
 Note: A user still needs the action lock permission to create locks at all.  
 Note: Does not allow to add / change owners of a lock after it was created.
-
-## No expire
-
-`padlock.noexpire`
-Locks of Player with this permission, who own this lock, will never expire.
 
 ## Edit
 
@@ -124,6 +124,10 @@ Edit locks owned by other players.
 `padlock.admin.break`
 Break locks owned by other players.
 
+## Admin password
+`padlock.admin.password`
+Allows to manage passwords of Signs one does not own. Dangerous!
+
 ## Admin use
 
 `padlock.admin.use`
@@ -142,4 +146,4 @@ Debug permission. Only for development/serious problems.
 ## Wildcard
 
 `padlock.admin`
-Childes **all** other permissions.
+Parent of **all** other permissions.
