@@ -17,10 +17,11 @@ Many commands need the user to select a sign via right click first!
 - [SetTimer](#settimer)
 - [SetPassword](#setpassword)
 - [ApplyPassword](#applypassword)
+- [UpdateDisplay](#UpdateDisplay)
 - [Reload](#reload)
 - [Version](#Version)
 - [Debug](#Debug)
-- [UpdateSign](#UpdateSign)
+- [UpdateLegacy](#UpdateLegacy)
 
 ## Help
 
@@ -305,6 +306,25 @@ access rights granted.
 
 ---
 
+## UpdateDisplay
+
+**Select a sign first!**  
+Updates what gets displayed on the sign. This causes the username of all displayed users to update as well as use the latest changes of the language files.
+
+### Usage
+
+`/padlock updatedisplay`
+
+### Aliases
+
+- `updatedisplay`
+
+### Permission
+
+`padlock.cmd.updatedisplay`
+
+---
+
 ## Reload
 
 Reloads the config and language files. Since the language data is cached for faster access, it may (should never) take
@@ -360,7 +380,7 @@ Admin tool to print out mostly extra version data.
 
 ---
 
-## UpdateSign
+## UpdateLegacy
 
 **Select a sign first!**  
 **__DEPRECATED__**  
@@ -369,12 +389,12 @@ do this automatically!
 
 ### Usage
 
-`/padlock updatesign`
+`/padlock updatelegacy`
 
 ### Aliases
 
-- `updatesign`
+- `updatelegacy`
 
 ### Permission
 
-`padlock.cmd.updatesign`
+`padlock.cmd.updatelegacy`
